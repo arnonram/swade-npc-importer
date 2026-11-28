@@ -58,9 +58,28 @@ export function generateDescription(
   }
   if (description) {
     return itemData?.system?.description
-      ? `${desc ?? description}<hr>${itemData?.system?.description}`
+      ? prependToDescription(desc ?? description, itemData.system.description)
       : description;
   } else return '';
+}
+
+// Opening `<div class="...">` with a hyphenated class (e.g. `pf-core`) at the very start.
+const moduleWrapperOpen =
+  /^\s*<div\s+class="[^"]*\b[a-z]+-[a-z]+\b[^"]*"[^>]*>/i;
+
+/**
+ * Prepends imported text to a compendium item's description, separated by `<hr>`.
+ * If the description is wrapped in a module's styled div (e.g. `<div class="pf-core">`),
+ * the imported text goes inside it, so the module's styling still applies.
+ */
+export function prependToDescription(
+  importText: string,
+  compendiumDescription: string,
+): string {
+  const wrapper = compendiumDescription.match(moduleWrapperOpen)?.[0];
+  return wrapper
+    ? `${wrapper}${importText}<hr>${compendiumDescription.slice(wrapper.length)}`
+    : `${importText}<hr>${compendiumDescription}`;
 }
 
 /**
