@@ -7,7 +7,10 @@ export async function buildActorToken(
   tokenSettings: TokenSettings,
 ) {
   var token: any = {};
-  token.displayName = parseInt(getModuleSettings(settingToken).displayName, 10);
+  token.displayName = parseInt(
+    String(getModuleSettings(settingToken).displayName),
+    10,
+  );
   token.disposition = tokenSettings.disposition;
 
   const squares = calculateTokenDimensions(parsedData.size ?? 0);

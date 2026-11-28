@@ -22,7 +22,7 @@
     "@guanghechen/rollup-plugin-copy": "^6.1.0",
     "@playwright/test": "^1.65.0",
     "@rollup/plugin-typescript": "^12.3.1",
-    "@types/fvtt-types": "github:League-of-Foundry-Developers/foundry-vtt-types#main",
+    "@types/fvtt-types": "github:League-of-Foundry-Developers/foundry-vtt-types#13.341.1",
     "@vitest/browser": "^5.1.0",
     "@vitest/coverage-v8": "5.1.0",
     "@vitest/ui": "^5.1.0",
@@ -47,5 +47,8 @@
   "homepage": "https://github.com/arnonram/swade-npc-importer#readme",
   "lint-staged": {
     "*": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
+  },
+  "resolutions": {
+    "handlebars": "^4.7.10"
   }
 }

@@ -1,4 +1,5 @@
 import { settingToken, thisModule } from '../global';
+import type { TokenSettingsValue } from '../types/settings';
 import {
   updateModuleSetting,
   getModuleSettings,
@@ -57,6 +58,9 @@ export default class TokenSettings extends foundry.applications.api.HandlebarsAp
     _form: HTMLFormElement,
     formData: { object: Record<string, unknown> },
   ): Promise<void> {
-    await updateModuleSetting(settingToken, formData.object);
+    await updateModuleSetting(
+      settingToken,
+      formData.object as TokenSettingsValue,
+    );
   }
 }
