@@ -15,6 +15,7 @@ import {
   foundryI18nLocalize,
 } from './foundryWrappers';
 import { ItemType } from '../../src/types/enums';
+import type { ModuleSettingKey, ModuleSettingValue } from '../types/settings';
 
 // Holds all active compendium packs of type 'Item'
 const allPacks: any[] = [];
@@ -119,7 +120,6 @@ export function getAllPackageNames(): string[] {
 }
 
 export function getSpecificAdditionalStat(additionalStatName: string): any {
-  //@ts-expect-error foundry-types
   const additionalStats = game.settings?.get('swade', 'settingFields')?.actor;
   for (const stat in additionalStats) {
     if (
@@ -144,16 +144,13 @@ export function getActorAddtionalStatsArray(): string[] {
 }
 
 export function getActorAddtionalStats(): any {
-  //@ts-expect-error foundry-types
   return game.settings?.get('swade', 'settingFields')?.actor;
 }
 
 export function getSystemCoreSkills(): string[] {
   return (
     game.settings
-      //@ts-expect-error foundry-types
       ?.get('swade', 'coreSkills')
-      //@ts-expect-error foundry-types
       ?.toLowerCase()
       ?.split(',')
       ?.map(Function.prototype.call, String.prototype.trim) ?? []
@@ -234,11 +231,10 @@ export function getFolderId(folderName: string): string {
   return game.folders?.getName(folderName)?.id ?? '';
 }
 
-export async function updateModuleSetting(
-  settingName: string,
-  newValue: any,
+export async function updateModuleSetting<K extends ModuleSettingKey>(
+  settingName: K,
+  newValue: ModuleSettingValue<K>,
 ): Promise<void> {
-  //@ts-expect-error foundry-types
   await game.settings?.set(thisModule, settingName, newValue);
 }
 
@@ -253,8 +249,7 @@ export function getImporterModuleData(): {
   appVersion: string;
   importDate: Date;
 } {
-  //@ts-expect-error foundry-types
-  const { title, id, version } = game.modules.get(thisModule);
+  const { title, id, version } = game.modules!.get(thisModule);
   return {
     app: title,
     id,
@@ -263,7 +258,6 @@ export function getImporterModuleData(): {
   };
 }
 
-export function getModuleSettings(settingKey: string): any {
-  //@ts-expect-error foundry-types
-  return game.settings?.get(thisModule, settingKey);
+export function getModuleSettings<K extends ModuleSettingKey>(settingKey: K) {
+  return game.settings!.get(thisModule, settingKey);
 }

@@ -74,7 +74,7 @@ export async function statBlockParser(
     foundryUiError(foundryI18nLocalize('npcImporter.parser.NotValidStablock'));
     throw new Error(
       foundryI18nLocalize('npcImporter.parser.NotValidStablock'),
-      error,
+      { cause: error },
     );
   }
 }
