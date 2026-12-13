@@ -10,6 +10,7 @@ import { ItemType } from '../../src/types/enums';
 import {
   checkSpecificItem,
   generateDescription,
+  prependToDescription,
   checkEquipedStatus,
   checkforItem,
   buildItemObject,
@@ -218,7 +219,10 @@ export async function itemBuilderFromSpecAbs(
       img: itemData?.img ?? `systems/swade/assets/icons/${type}.svg`,
       system: {
         description: itemData?.system?.description
-          ? `${itemDescription.trim()}<hr>${itemData.system.description}`
+          ? prependToDescription(
+              itemDescription.trim(),
+              itemData.system.description,
+            )
           : itemDescription.trim(),
       },
     });

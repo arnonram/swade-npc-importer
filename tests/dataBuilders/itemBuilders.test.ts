@@ -114,7 +114,23 @@ describe('itemBuilders', () => {
     expect(result.type).toBe(ItemType.EDGE);
     expect(result.name).toBe('Spec');
     expect(result.img).toBe('img.svg');
-    expect(result.system.description).toBeDefined();
+    expect(result.system.description).toBe('desc<hr>desc');
+  });
+
+  it('itemBuilderFromSpecAbs keeps a module wrapper div outermost', async () => {
+    vi.mocked(itemBuilderHelpers.checkforItem).mockResolvedValueOnce({
+      name: 'Spec',
+      img: 'img.svg',
+      system: { description: '<div class="pf-core">Official</div>' },
+    });
+    const result = await itemBuilders.itemBuilderFromSpecAbs(
+      'Spec',
+      ' Imported ',
+      ItemType.ABILITY,
+    );
+    expect(result.system.description).toBe(
+      '<div class="pf-core">Imported<hr>Official</div>',
+    );
   });
 
   it('edgeBuilder builds edge items', async () => {

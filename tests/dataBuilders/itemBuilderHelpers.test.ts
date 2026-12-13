@@ -3,6 +3,7 @@ import {
   checkSpecificItem,
   rearrangeImprovedEdges,
   generateDescription,
+  prependToDescription,
   checkEquipedStatus,
   checkforItem,
   buildItemObject,
@@ -49,6 +50,52 @@ describe('itemBuilderHelpers', () => {
         true,
       ),
     ).toMatch('link:Test');
+  });
+
+  it('generateDescription places imported text inside a module wrapper div', () => {
+    expect(
+      generateDescription('Bite: Str+d6.', {
+        name: 'Bite',
+        system: { description: '<div class="pf-core">Official</div>' },
+      }),
+    ).toBe('<div class="pf-core">Bite: Str+d6.<hr>Official</div>');
+  });
+
+  describe('prependToDescription', () => {
+    it('separates texts with <hr> when there is no wrapper', () => {
+      expect(prependToDescription('Imported', '<p>Official</p>')).toBe(
+        'Imported<hr><p>Official</p>',
+      );
+    });
+
+    it('inserts after an opening module wrapper div', () => {
+      expect(
+        prependToDescription('Imported', '<div class="pf-core">Official</div>'),
+      ).toBe('<div class="pf-core">Imported<hr>Official</div>');
+    });
+
+    it('handles leading whitespace and extra classes or attributes', () => {
+      expect(
+        prependToDescription(
+          'Imported',
+          '\n  <div class="rules pf-core" id="x">\nOfficial\n</div>',
+        ),
+      ).toBe(
+        '\n  <div class="rules pf-core" id="x">Imported<hr>\nOfficial\n</div>',
+      );
+    });
+
+    it('ignores divs that are not at the start or have no hyphenated class', () => {
+      expect(
+        prependToDescription(
+          'Imported',
+          '<p>a</p><div class="pf-core">b</div>',
+        ),
+      ).toBe('Imported<hr><p>a</p><div class="pf-core">b</div>');
+      expect(
+        prependToDescription('Imported', '<div class="plain">b</div>'),
+      ).toBe('Imported<hr><div class="plain">b</div>');
+    });
   });
 
   it('checkEquipedStatus returns correct status', () => {
